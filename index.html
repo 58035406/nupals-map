@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="新潟薬科大学 新津キャンパスの施設・教室を検索できる校内地図です。"
+  >
+
+  <title>新津キャンパスマップ</title>
+
+  <!-- LeafletのCSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIINfQ3ynWPqKjMZqS5OlqKMB5R6E7MZpTI="
+    crossorigin=""
+  >
+
+  <!-- この後作成するCSS -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- LeafletのJavaScript -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+</head>
+
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="university-name">新潟薬科大学</p>
+        <h1>新津キャンパスマップ</h1>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 検索エリア -->
+    <section class="search-section" aria-labelledby="search-title">
+      <h2 id="search-title">教室・施設を検索</h2>
+
+      <form id="searchForm" class="search-form">
+        <label for="searchInput" class="search-label">
+          教室番号または施設名
+        </label>
+
+        <div class="search-row">
+          <input
+            type="search"
+            id="searchInput"
+            name="keyword"
+            placeholder="例：B303、食堂、体育館"
+            autocomplete="off"
+            required
+          >
+
+          <button type="submit" id="searchButton">
+            検索
+          </button>
+        </div>
+      </form>
+
+      <!-- 検索候補 -->
+      <div class="quick-buttons" aria-label="検索例">
+        <button type="button" class="quick-search" data-keyword="B101">
+          B101
+        </button>
+
+        <button type="button" class="quick-search" data-keyword="B303">
+          B303
+        </button>
+
+        <button type="button" class="quick-search" data-keyword="食堂">
+          食堂
+        </button>
+
+        <button type="button" class="quick-search" data-keyword="Yショップ">
+          Yショップ
+        </button>
+
+        <button type="button" class="quick-search" data-keyword="体育館">
+          体育館
+        </button>
+
+        <button type="button" class="quick-search" data-keyword="正面玄関">
+          正面玄関
+        </button>
+      </div>
+    </section>
+
+    <!-- 地図と検索結果 -->
+    <div class="content-layout">
+
+      <section class="map-section" aria-labelledby="map-title">
+        <div class="section-heading">
+          <h2 id="map-title">キャンパス案内図</h2>
+
+          <button type="button" id="resetMapButton">
+            全体を表示
+          </button>
+        </div>
+
+        <!-- Leafletの地図を表示する場所 -->
+        <div
+          id="map"
+          role="application"
+          aria-label="新津キャンパス案内図"
+        ></div>
+
+        <p class="map-help">
+          地図はドラッグで移動、＋・－ボタンで拡大・縮小できます。
+        </p>
+      </section>
+
+      <!-- 検索結果パネル -->
+      <aside
+        id="infoPanel"
+        class="info-panel"
+        aria-labelledby="result-title"
+        aria-live="polite"
+      >
+        <h2 id="result-title">検索結果</h2>
+
+        <div id="resultContent">
+          <p>
+            教室番号または施設名を入力して検索してください。
+          </p>
+
+          <p class="example-text">
+            検索例：B101、B303、食堂、体育館
+          </p>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- 注意事項 -->
+    <section class="notice-section">
+      <h2>利用上の注意</h2>
+
+      <ul>
+        <li>この地図はキャンパス内の場所を確認するための試作版です。</li>
+        <li>実際の教室配置や利用状況は、大学からの案内も確認してください。</li>
+        <li>案内図上の位置は、分かりやすさを優先した目安です。</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>新津キャンパスマップ 試作版</p>
+  </footer>
+
+  <!-- この後作成するJavaScript -->
+  <script src="./script.js"></script>
+
+</body>
+</html>
